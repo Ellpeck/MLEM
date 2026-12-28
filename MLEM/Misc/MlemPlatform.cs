@@ -92,6 +92,10 @@ namespace MLEM.Misc {
             }
 
             /// <inheritdoc />
+#if NET6_0_OR_GREATER
+            [System.Diagnostics.CodeAnalysis.UnconditionalSuppressMessage("Trimming", "IL2075",
+                Justification = "The reflected type TextInputEventArgs is fully present in MonoGame's AOT release when this method is called.")]
+#endif
             public override void AddTextInputListener(GameWindow window, TextInputCallback callback) {
                 this.addListener(window, (sender, args) => {
                     if (this.key == null)
