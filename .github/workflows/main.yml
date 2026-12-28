@@ -2,6 +2,8 @@ on: [push, pull_request]
 jobs:
   build-publish:
     runs-on: ubuntu-latest
+    permissions:
+      id-token: write  
     steps:
       - name: Clone repository
         uses: actions/checkout@v4
@@ -29,5 +31,5 @@ jobs:
       - name: Run Publish
         run: dotnet cake --target Publish --ref ${{ github.ref }} --buildNum ${{ github.run_number }}
         env:
-          NUGET_KEY: ${{ secrets.NUGET_KEY }}
+          NUGET_USER: ${{ secrets.NUGET_USER }}
           BAGET_KEY: ${{ secrets.BAGET_KEY }}

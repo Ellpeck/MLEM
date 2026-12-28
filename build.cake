@@ -53,13 +53,13 @@ Task("Pack").IsDependentOn("Prepare").Does(() => {
     DotNetPack("MLEM.KNI.sln", settings);
 });
 
-Task("Push").WithCriteria(gitRef == "refs/heads/main" || gitRef.StartsWith("refs/tags/"), "Not on main branch or tag").IsDependentOn("Pack").Does(() => {
+Task("Push").WithCriteria(gitRef == "refs/heads/main" || gitRef.StartsWith("refs/tags/"), "Not on main branch or tag").IsDependentOn("Pack").Does(async () => {
     DotNetNuGetPushSettings settings;
     if (gitRef.StartsWith("refs/tags/")) {
         Information("Pushing to public feed");
         settings = new DotNetNuGetPushSettings {
             Source = "https://api.nuget.org/v3/index.json",
-            ApiKey = EnvironmentVariable("NUGET_KEY")
+            ApiKey = await GitHubActions.Commands.NuGetLogin(EnvironmentVariable("NUGET_USER"))
         };
     } else {
         Information("Pushing to private feed");
