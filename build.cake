@@ -25,9 +25,7 @@ Task("Prepare").Does(() => {
 Task("Build").IsDependentOn("Prepare").Does(() =>{
     var settings = new DotNetBuildSettings {
         Configuration = config,
-        ArgumentCustomization = args => args.Append($"/p:Version={version}"),
-        // .net 8 has an issue that causes simultaneous tool restores during build to fail
-        MSBuildSettings = new DotNetMSBuildSettings { MaxCpuCount = 1 }
+        ArgumentCustomization = args => args.Append($"/p:Version={version}")
     };
     DotNetBuild("MLEM.sln", settings);
     DotNetBuild("MLEM.FNA.sln", settings);

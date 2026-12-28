@@ -1,4 +1,4 @@
-on: [push, pull_request]
+﻿on: [push, pull_request]
 jobs:
   build-demo:
     runs-on: windows-latest
@@ -58,7 +58,7 @@ jobs:
       - name: Setup .NET
         uses: actions/setup-dotnet@v3
         with:
-          dotnet-version: '9.0.x'
+          dotnet-version: '10.0.x'
       - name: Restore tools
         run: dotnet tool restore
       - name: Run Document
