@@ -35,7 +35,7 @@
         <ValueTupleVersion Label="System.ValueTuple">4.5.0</ValueTupleVersion>
 
         <CoverletVersion Label="coverlet.collector">6.0.0</CoverletVersion>
-        <NetTestSdkVersion Label="Microsoft.NET.Test.Sdk">17.8.0</NetTestSdkVersion>
+        <NetTestSdkVersion Label="Microsoft.NET.Test.Sdk">17.14.2</NetTestSdkVersion>
         <NUnitVersion Label="NUnit">3.14.0</NUnitVersion>
         <NUnitAdapterVersion Label="NUnit3TestAdapter">4.5.0</NUnitAdapterVersion>
         <NUnitLoggerVersion Label="NunitXml.TestLogger">3.1.15</NUnitLoggerVersion>
